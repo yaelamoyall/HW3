@@ -59,8 +59,24 @@ public class Polynomial {
 	 * @post: this polynomial and the given polynomial are not changed
 	 */
 	public Polynomial adds(Polynomial polynomial) {
-		// TODO (Question 3): implement
-		return null;
+		Polynomial smaller;
+		Polynomial bigger;
+		if (this.getDegree()>=polynomial.getDegree()){
+			smaller = polynomial;
+			bigger = this;
+		}
+		else{
+			smaller = this;
+			bigger = polynomial;
+		}
+		double[] sump = new double[bigger.getDegree() + 1];
+		for(int i=0; i<=smaller.getDegree();i++){
+			sump[i] = smaller.getCoefficient(i) + bigger.getCoefficient(i);
+		}
+		for(int i=smaller.getDegree()+1; i<=bigger.getDegree(); i++){
+			sump[i] = bigger.getCoefficient(i);
+		}
+		return new Polynomial(sump);
 	}
 
 	/*
@@ -69,8 +85,12 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial multiply(double a) {
-		// TODO (Question 3): implement
-		return null;
+		Polynomial result = new Polynomial(new double[this.getDegree() + 1]);
+		for (int i=0; i<=this.getDegree(); i++){
+			result.coefficients[i] = a*this.getCoefficient(i);
+
+		}
+		return result;
 	}
 
 	/*
